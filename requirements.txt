@@ -1,0 +1,8 @@
+fastapi
+uvicorn
+openai
+google-genai
+bcrypt
+python-jose
+stripe
+python-dotenv

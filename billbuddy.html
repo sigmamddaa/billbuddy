@@ -1,0 +1,1415 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>BillBuddy - Understand Every Bill. Stop Overpaying.</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+:root{--bg:#fff;--fg:#0f172a;--primary:#0f172a;--primary-fg:#fff;--secondary:#f1f5f9;--secondary-fg:#1e293b;--muted:#f8fafc;--muted-fg:#64748b;--border:#e2e8f0;--destructive:#ef4444;--success:#10b981;--warning:#f59e0b;--info:#3b82f6;--radius:10px}
+body{font-family:'Inter',-apple-system,BlinkMacSystemFont,sans-serif;background:var(--bg);color:var(--fg);-webkit-font-smoothing:antialiased;line-height:1.6;min-height:100vh}
+a{color:inherit;text-decoration:none}
+img{max-width:100%}
+.container{max-width:1200px;margin:0 auto;padding:0 24px}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;border-radius:12px;font-weight:500;font-size:15px;padding:10px 24px;border:none;cursor:pointer;transition:all .2s;font-family:inherit}
+.btn-primary{background:var(--primary);color:var(--primary-fg)}
+.btn-primary:hover{opacity:.9}
+.btn-outline{border:1px solid var(--border);background:transparent}
+.btn-outline:hover{background:var(--secondary)}
+.btn-lg{padding:14px 36px;font-size:17px;border-radius:14px}
+.btn-sm{padding:7px 16px;font-size:13px}
+.btn-block{width:100%}
+.btn:disabled{opacity:.5;cursor:not-allowed}
+.card{border-radius:12px;border:1px solid var(--border);background:var(--bg);overflow:hidden}
+.card-hover{transition:all .3s}
+.card-hover:hover{border-color:var(--primary);box-shadow:0 4px 20px rgba(0,0,0,.06)}
+.badge{display:inline-flex;align-items:center;padding:3px 10px;border-radius:999px;font-size:12px;font-weight:500;border:1px solid transparent}
+.badge-primary{background:var(--primary);color:var(--primary-fg)}
+.badge-secondary{background:var(--secondary);color:var(--secondary-fg)}
+.badge-success{background:#ecfdf5;color:#059669;border-color:#a7f3d0}
+.badge-warning{background:#fffbeb;color:#d97706;border-color:#fde68a}
+.badge-destructive{background:#fef2f2;color:#dc2626;border-color:#fecaca}
+.badge-info{background:#eff6ff;color:#2563eb;border-color:#bfdbfe}
+.input{width:100%;padding:10px 14px;border:1px solid var(--border);border-radius:10px;font-size:14px;font-family:inherit;outline:none;transition:border-color .2s;background:var(--bg);color:var(--fg)}
+.input:focus{border-color:var(--primary);box-shadow:0 0 0 3px rgba(15,23,42,.1)}
+.text-muted{color:var(--muted-fg)}
+.text-sm{font-size:14px}
+.text-xs{font-size:12px}
+.text-lg{font-size:18px}
+.text-xl{font-size:20px}
+.text-2xl{font-size:24px}
+.text-3xl{font-size:30px}
+.text-4xl{font-size:36px}
+.text-5xl{font-size:48px}
+.font-semibold{font-weight:600}
+.font-bold{font-weight:700}
+.font-medium{font-weight:500}
+.mt-1{margin-top:4px}
+.mt-2{margin-top:8px}
+.mt-3{margin-top:12px}
+.mt-4{margin-top:16px}
+.mt-6{margin-top:24px}
+.mt-8{margin-top:32px}
+.mt-10{margin-top:40px}
+.mt-12{margin-top:48px}
+.mt-16{margin-top:64px}
+.mb-2{margin-bottom:8px}
+.mb-3{margin-bottom:12px}
+.mb-4{margin-bottom:16px}
+.mb-6{margin-bottom:24px}
+.mb-8{margin-bottom:32px}
+.mb-10{margin-bottom:40px}
+.mb-12{margin-bottom:48px}
+.gap-1{gap:4px}
+.gap-2{gap:8px}
+.gap-3{gap:12px}
+.gap-4{gap:16px}
+.gap-6{gap:24px}
+.gap-8{gap:32px}
+.flex{display:flex}
+.flex-col{flex-direction:column}
+.flex-wrap{flex-wrap:wrap}
+.items-center{align-items:center}
+.items-start{align-items:flex-start}
+.justify-between{justify-content:space-between}
+.justify-center{justify-content:center}
+.flex-1{flex:1}
+.shrink-0{flex-shrink:0}
+.grid{display:grid}
+.grid-cols-2{grid-template-columns:1fr 1fr}
+.grid-cols-3{grid-template-columns:1fr 1fr 1fr}
+.gap-6{gap:24px}
+.max-w-2xl{max-width:672px}
+.max-w-3xl{max-width:768px}
+.max-w-4xl{max-width:896px}
+.max-w-5xl{max-width:1024px}
+.mx-auto{margin-left:auto;margin-right:auto}
+.text-center{text-align:center}
+.text-right{text-align:right}
+.truncate{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.whitespace-nowrap{white-space:nowrap}
+.tracking-tight{letter-spacing:-.02em}
+.leading-relaxed{line-height:1.7}
+.hidden{display:none!important}
+.block{display:block}
+.w-full{width:100%}
+.min-w-0{min-width:0}
+.relative{position:relative}
+.border-b{border-bottom:1px solid var(--border)}
+.border-t{border-top:1px solid var(--border)}
+.py-4{padding-top:16px;padding-bottom:16px}
+.py-8{padding-top:32px;padding-bottom:32px}
+.py-12{padding-top:48px;padding-bottom:48px}
+.py-16{padding-top:64px;padding-bottom:64px}
+.py-20{padding-top:80px;padding-bottom:80px}
+.px-4{padding-left:16px;padding-right:16px}
+.p-4{padding:16px}
+.p-5{padding:20px}
+.p-6{padding:24px}
+.p-8{padding:32px}
+.p-12{padding:48px}
+.pt-0{padding-top:0}
+.pb-4{padding-bottom:16px}
+.space-y-2>*+*{margin-top:8px}
+.space-y-3>*+*{margin-top:12px}
+.space-y-4>*+*{margin-top:16px}
+.space-y-6>*+*{margin-top:24px}
+.space-y-8>*+*{margin-top:32px}
+.divide-y>*+*{border-top:1px solid var(--border)}
+.tabular-nums{font-variant-numeric:tabular-nums}
+header{position:sticky;top:0;z-index:50;background:rgba(255,255,255,.85);-webkit-backdrop-filter:blur(12px);backdrop-filter:blur(12px);border-bottom:1px solid var(--border)}
+header .container{display:flex;align-items:center;justify-content:space-between;height:64px}
+.logo{display:flex;align-items:center;gap:8px;font-size:20px;font-weight:700;letter-spacing:-.03em}
+.logo-icon{width:32px;height:32px;background:var(--primary);border-radius:8px;display:flex;align-items:center;justify-content:center;color:var(--primary-fg)}
+.logo-icon svg{width:18px;height:18px}
+nav{display:flex;gap:32px}
+nav a{font-size:14px;color:var(--muted-fg);transition:color .2s}
+nav a:hover{color:var(--fg);text-decoration:none}
+.hero{position:relative;overflow:hidden;padding:80px 0}
+.hero::before{content:'';position:absolute;inset:0;background:radial-gradient(ellipse at top, rgba(15,23,42,.04) 0%, transparent 70%);pointer-events:none}
+.hero h1{font-size:clamp(36px,7vw,72px);font-weight:800;letter-spacing:-.03em;line-height:1.1}
+.hero h1 span{display:block;color:rgba(15,23,42,.75)}
+.hero p{font-size:clamp(17px,2.5vw,22px);color:var(--muted-fg);max-width:600px;margin:16px auto 0}
+.stats{display:flex;gap:32px;justify-content:center;margin-top:40px;flex-wrap:wrap}
+.stats span{display:flex;align-items:center;gap:8px;font-size:14px;color:var(--muted-fg)}
+.stats svg{width:16px;height:16px;color:var(--success)}
+.features-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:20px;margin-top:48px}
+.feature-card{padding:28px;border-radius:12px;border:1px solid var(--border);transition:all .3s;cursor:default}
+.feature-card:hover{border-color:var(--primary);box-shadow:0 4px 24px rgba(0,0,0,.06)}
+.feature-icon{width:48px;height:48px;border-radius:12px;background:rgba(15,23,42,.04);display:flex;align-items:center;justify-content:center;color:var(--primary);margin-bottom:16px}
+.feature-icon svg{width:24px;height:24px}
+.feature-card h3{font-size:17px;font-weight:600;margin-bottom:8px}
+.feature-card p{font-size:14px;color:var(--muted-fg);line-height:1.7}
+.testimonial-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:20px;margin-top:48px}
+.testimonial-card{padding:24px;border-radius:12px;border:1px solid var(--border)}
+.testimonial-card .stars{color:var(--warning);margin-bottom:12px}
+.testimonial-card .stars svg{width:16px;height:16px;fill:currentColor}
+.testimonial-card p{font-size:14px;color:var(--muted-fg);line-height:1.7}
+.testimonial-card .author{margin-top:16px;padding-top:16px;border-top:1px solid var(--border)}
+.testimonial-card .author .name{font-size:14px;font-weight:600}
+.testimonial-card .author .role{font-size:12px;color:var(--muted-fg)}
+.pricing-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:20px;margin-top:48px;max-width:900px;margin-left:auto;margin-right:auto}
+.pricing-card{position:relative;padding:32px;border-radius:12px;border:1px solid var(--border);text-align:center;transition:all .3s}
+.pricing-card:hover{box-shadow:0 4px 24px rgba(0,0,0,.08)}
+.pricing-card.popular{border-color:var(--primary);box-shadow:0 4px 24px rgba(0,0,0,.1);transform:scale(1.02)}
+.pricing-card .popular-badge{position:absolute;top:-12px;left:50%;transform:translateX(-50%);background:var(--primary);color:var(--primary-fg);padding:4px 16px;border-radius:999px;font-size:12px;font-weight:500}
+.pricing-card .price{font-size:40px;font-weight:700;margin-top:16px}
+.pricing-card .price span{font-size:14px;color:var(--muted-fg);font-weight:400}
+.pricing-card ul{list-style:none;padding:0;margin:24px 0;text-align:left}
+.pricing-card ul li{display:flex;align-items:center;gap:8px;padding:8px 0;font-size:14px}
+.pricing-card ul li svg{width:16px;height:16px;color:var(--success);flex-shrink:0}
+.upload-zone{border:2px dashed var(--border);border-radius:16px;padding:48px;text-align:center;transition:all .2s;cursor:pointer}
+.upload-zone:hover,.upload-zone.dragging{border-color:var(--primary);background:rgba(15,23,42,.03)}
+.upload-zone.has-file{border-color:var(--success);background:rgba(16,185,129,.04)}
+.upload-zone.has-file{cursor:default}
+.upload-icon{width:64px;height:64px;margin:0 auto 16px;border-radius:16px;background:var(--secondary);display:flex;align-items:center;justify-content:center}
+.upload-icon svg{width:32px;height:32px;color:var(--muted-fg)}
+.upload-zone.has-file .upload-icon{background:rgba(16,185,129,.1)}
+.upload-zone.has-file .upload-icon svg{color:var(--success)}
+.upload-zone p{font-size:16px;font-weight:500}
+.upload-zone p span{color:var(--primary)}
+.upload-zone .sub{font-size:14px;color:var(--muted-fg);margin-top:4px}
+.progress-bar{height:8px;background:var(--secondary);border-radius:999px;overflow:hidden;margin-top:16px}
+.progress-bar div{height:100%;background:var(--primary);border-radius:999px;transition:width .5s}
+.result-section{margin-bottom:32px}
+.result-section h2{font-size:20px;font-weight:600;margin-bottom:16px}
+.charge-item{padding:16px 0}
+.charge-item+.charge-item{border-top:1px solid var(--border)}
+.charge-item .top{display:flex;justify-content:space-between;align-items:flex-start;gap:16px}
+.charge-item .top .info{flex:1;min-width:0}
+.charge-item .top .info .name{font-weight:500;display:flex;align-items:center;gap:8px}
+.charge-item .top .info .desc{font-size:14px;color:var(--muted-fg);margin-top:4px}
+.charge-item .top .amount{font-size:18px;font-weight:600;white-space:nowrap}
+.issue-item,.saving-item{border:1px solid var(--border);border-radius:12px;padding:16px;transition:all .2s}
+.issue-item:hover{border-color:rgba(239,68,68,.3)}
+.saving-item:hover{border-color:rgba(16,185,129,.3)}
+.issue-item .top,.saving-item .top{display:flex;justify-content:space-between;align-items:flex-start;gap:16px}
+.issue-item .top .info,.saving-item .top .info{flex:1;min-width:0}
+.issue-item .top .amount,.saving-item .top .amount{font-size:18px;font-weight:600;white-space:nowrap;flex-shrink:0}
+.ai-summary{background:rgba(15,23,42,.03);border:1px solid rgba(15,23,42,.1);border-radius:12px;padding:24px}
+.ai-summary .icon{width:32px;height:32px;border-radius:8px;background:rgba(15,23,42,.08);display:flex;align-items:center;justify-content:center;margin-right:12px}
+.ai-summary .icon svg{width:16px;height:16px;color:var(--primary)}
+.ai-summary h2{font-size:18px;font-weight:600}
+.ai-summary p{font-size:16px;color:var(--muted-fg);line-height:1.8;margin-top:12px}
+.bill-row{border:1px solid var(--border);border-radius:12px;padding:16px 20px;transition:all .2s;cursor:pointer;display:flex;align-items:center;justify-content:space-between;gap:16px}
+.bill-row:hover{border-color:var(--primary);box-shadow:0 2px 12px rgba(0,0,0,.06)}
+.bill-row .info{display:flex;align-items:center;gap:16px;flex:1;min-width:0}
+.bill-row .info .icon{width:44px;height:44px;border-radius:10px;background:var(--secondary);display:flex;align-items:center;justify-content:center;flex-shrink:0}
+.bill-row .info .icon svg{width:22px;height:22px;color:var(--muted-fg)}
+.bill-row .info .details p{font-weight:500}
+.bill-row .info .details .meta{font-size:13px;color:var(--muted-fg);margin-top:2px;display:flex;gap:12px;flex-wrap:wrap}
+.bill-row .actions{display:flex;align-items:center;gap:8px;flex-shrink:0}
+.empty-state{text-align:center;padding:80px 20px}
+.empty-state .icon{width:64px;height:64px;border-radius:16px;background:var(--secondary);display:flex;align-items:center;justify-content:center;margin:0 auto 16px}
+.empty-state .icon svg{width:32px;height:32px;color:var(--muted-fg)}
+.empty-state h3{font-size:18px;font-weight:600;margin-bottom:4px}
+.empty-state p{color:var(--muted-fg);font-size:14px;margin-bottom:16px}
+.auth-card{max-width:420px;margin:80px auto;padding:32px;border:1px solid var(--border);border-radius:12px}
+.auth-card .logo{justify-content:center;margin-bottom:16px}
+.auth-card h1{font-size:22px;font-weight:700;text-align:center}
+.auth-card .subtitle{font-size:14px;color:var(--muted-fg);text-align:center;margin-top:4px;margin-bottom:24px}
+.auth-card .footer-text{text-align:center;font-size:14px;color:var(--muted-fg);margin-top:16px}
+.auth-card .footer-text a{color:var(--primary);font-weight:500}
+.auth-error{color:var(--destructive);font-size:13px;text-align:center;margin-top:8px;display:none}
+footer{background:var(--muted);border-top:1px solid var(--border);padding:48px 0 24px}
+footer .grid{display:grid;grid-template-columns:2fr 1fr 1fr 1fr;gap:32px}
+@media(max-width:768px){
+  footer .grid{grid-template-columns:1fr 1fr;gap:24px}
+  nav{display:none}
+  .hero h1{font-size:clamp(28px,8vw,42px)}
+  .hero{padding:48px 0}
+  .pricing-card.popular{transform:none}
+}
+@media(max-width:480px){
+  footer .grid{grid-template-columns:1fr;text-align:center}
+  .features-grid,.testimonial-grid{grid-template-columns:1fr}
+  .stats{gap:16px}
+}
+.tab{display:none}
+.tab.active{display:block}
+@keyframes spin{to{transform:rotate(360deg)}}
+.spinner{width:18px;height:18px;border:2px solid rgba(255,255,255,.3);border-top-color:currentColor;border-radius:50%;animation:spin .6s linear infinite}
+.spinner-dark{border-color:rgba(0,0,0,.1);border-top-color:var(--primary)}
+.toast{position:fixed;bottom:24px;right:24px;z-index:9999;padding:14px 20px;border-radius:10px;font-size:14px;font-weight:500;box-shadow:0 4px 24px rgba(0,0,0,.15);transform:translateY(100px);opacity:0;transition:all .3s;max-width:380px}
+.toast.show{transform:translateY(0);opacity:1}
+.toast.success{background:#065f46;color:#fff}
+.toast.error{background:#991b1b;color:#fff}
+.toast.info{background:#1e3a5f;color:#fff}
+.delete-btn{background:none;border:none;cursor:pointer;color:var(--muted-fg);padding:4px;border-radius:6px;transition:all .2s}
+.delete-btn:hover{color:var(--destructive);background:rgba(239,68,68,.08)}
+.tier-select{display:flex;gap:8px;margin-bottom:20px;padding:4px;background:var(--secondary);border-radius:10px}
+.tier-btn{flex:1;padding:10px 16px;border:none;border-radius:8px;cursor:pointer;font-size:14px;font-weight:500;font-family:inherit;transition:all .2s;text-align:center}
+.tier-btn.active{background:var(--bg);box-shadow:0 1px 4px rgba(0,0,0,.08);color:var(--fg)}
+.tier-btn:not(.active){background:transparent;color:var(--muted-fg)}
+.usage-badge{display:inline-flex;align-items:center;gap:6px;padding:6px 12px;border-radius:999px;font-size:12px;font-weight:500;margin-bottom:16px}
+.usage-badge.free{background:#ecfdf5;color:#059669}
+.usage-badge.pro{background:#eff6ff;color:#2563eb}
+.usage-badge.family{background:#fef3c7;color:#d97706}
+textarea{resize:vertical;min-height:120px}
+.dash-tabs{display:flex;gap:4px;margin-bottom:24px;background:var(--secondary);padding:4px;border-radius:10px}
+.dash-tab{padding:8px 20px;border:none;background:transparent;border-radius:8px;cursor:pointer;font-size:14px;font-weight:500;font-family:inherit;color:var(--muted-fg);transition:all .2s}
+.dash-tab.active{background:var(--bg);color:var(--fg);box-shadow:0 1px 3px rgba(0,0,0,.08)}
+.user-menu{display:flex;align-items:center;gap:10px}
+.user-avatar{width:32px;height:32px;border-radius:8px;background:var(--primary);color:var(--primary-fg);display:flex;align-items:center;justify-content:center;font-size:13px;font-weight:600}
+.user-dropdown{position:relative}
+.user-dropdown-menu{position:absolute;top:100%;right:0;margin-top:4px;background:var(--bg);border:1px solid var(--border);border-radius:10px;box-shadow:0 4px 24px rgba(0,0,0,.1);z-index:100;min-width:180px;padding:4px;display:none}
+.user-dropdown-menu.show{display:block}
+.user-dropdown-menu a{display:flex;align-items:center;gap:8px;padding:8px 12px;font-size:13px;color:var(--fg);border-radius:6px;transition:background .15s;cursor:pointer}
+.user-dropdown-menu a:hover{background:var(--secondary)}
+.sub-card{border:1px solid var(--border);border-radius:12px;padding:24px;text-align:center}
+.sub-card .price{font-size:32px;font-weight:700;margin:8px 0}
+</style>
+</head>
+<body>
+
+<!-- HEADER -->
+<header>
+  <div class="container">
+    <a href="#" onclick="showPage('landing')" class="logo">
+      <span class="logo-icon"><svg fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M12 6v12m-3-2.818l.879.659c1.171.879 3.07.879 4.242 0 1.172-.879 1.172-2.303 0-3.182C13.536 12.219 12.768 12 12 12c-.725 0-1.45-.22-2.003-.659-1.106-.879-1.106-2.303 0-3.182s2.9-.879 4.006 0l.415.33M21 12a9 9 0 11-18 0 9 9 0 0118 0z"/></svg></span>
+      BillBuddy
+    </a>
+    <nav>
+      <a href="#" onclick="showPage('landing',true)">Features</a>
+      <a href="#" onclick="showPage('landing',true)">Pricing</a>
+      <a href="#" onclick="showPage('dashboard')">Dashboard</a>
+    </nav>
+    <div id="authButtons" style="display:flex;gap:8px">
+      <button class="btn btn-outline btn-sm" onclick="showPage('login')">Sign In</button>
+      <button class="btn btn-primary btn-sm" onclick="showPage('register')">Get Started</button>
+    </div>
+    <div id="userMenu" class="user-menu hidden">
+      <div class="user-dropdown">
+        <div class="user-avatar" id="userAvatar" onclick="toggleDropdown()">U</div>
+        <div class="user-dropdown-menu" id="userDropdown">
+          <a href="#" onclick="showPage('dashboard');toggleDropdown()">Dashboard</a>
+          <a href="#" onclick="showPage('dashboard');document.querySelector('.dash-tab:last-child')?.click();toggleDropdown()">Settings</a>
+          <hr style="border:none;border-top:1px solid var(--border);margin:4px 0">
+          <a href="#" onclick="logout()" style="color:var(--destructive)">Sign Out</a>
+        </div>
+      </div>
+    </div>
+  </div>
+</header>
+
+<!-- ============= PAGES ============= -->
+
+<!-- LANDING PAGE -->
+<main id="page-landing" class="tab active">
+  <section class="hero" style="text-align:center">
+    <div class="container">
+      <div style="display:inline-flex;align-items:center;gap:8px;border:1px solid var(--border);border-radius:999px;padding:6px 16px;font-size:14px;margin-bottom:24px;background:var(--secondary)">
+        <span style="width:8px;height:8px;border-radius:50%;background:var(--success);display:inline-block;animation:pulse 2s infinite"></span>
+        AI-Powered Bill Analysis
+      </div>
+      <h1>Understand Every Bill.<span>Stop Overpaying.</span></h1>
+      <p>Upload a bill and get an instant explanation of every charge. Our AI finds hidden fees, detects price hikes, and shows you exactly where you can save.</p>
+      <div style="display:flex;gap:12px;justify-content:center;margin-top:32px;flex-wrap:wrap">
+        <button class="btn btn-primary btn-lg" onclick="showPage('analyze')">Upload Your First Bill <svg width="16" height="16" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M13 7l5 5m0 0l-5 5m5-5H6"/></svg></button>
+        <button class="btn btn-outline btn-lg" onclick="document.querySelector('.features-grid').scrollIntoView({behavior:'smooth'})">See How It Works</button>
+      </div>
+      <div class="stats">
+        <span><svg fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z"/></svg>No credit card required</span>
+        <span><svg fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z"/></svg>Free analysis</span>
+        <span><svg fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z"/></svg>256-bit encrypted</span>
+      </div>
+    </div>
+  </section>
+  <section style="border-top:1px solid var(--border);padding:80px 0">
+    <div class="container">
+      <div style="text-align:center;max-width:600px;margin:0 auto">
+        <h2 class="text-3xl font-bold tracking-tight">Everything you need to master your bills</h2>
+        <p class="text-muted mt-3 text-lg">Our AI analyzes every line item so you never overpay again.</p>
+      </div>
+      <div class="features-grid">
+        <div class="feature-card"><div class="feature-icon"><svg fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.5"><path stroke-linecap="round" stroke-linejoin="round" d="M9 12h3.75M9 15h3.75M9 18h3.75m3 .75H18a2.25 2.25 0 002.25-2.25V6.108c0-1.135-.845-2.098-1.976-2.192a48.424 48.424 0 00-1.123-.08m-5.801 0c-.065.21-.1.433-.1.664 0 .414.336.75.75.75h4.5a.75.75 0 00.75-.75 2.25 2.25 0 00-.1-.664m-5.8 0A2.251 2.251 0 0113.5 2.25H15a2.25 2.25 0 012.15 1.586m-5.8 0c-.376.023-.75.05-1.124.08C9.095 4.01 8.25 4.973 8.25 6.108V8.25m0 0H4.875c-.621 0-1.125.504-1.125 1.125v11.25c0 .621.504 1.125 1.125 1.125h9.75c.621 0 1.125-.504 1.125-1.125V9.375c0-.621-.504-1.125-1.125-1.125H8.25zM6.75 12h.008v.008H6.75V12zm0 3h.008v.008H6.75V15zm0 3h.008v.008H6.75V18z"/></svg></div><h3>Line-by-Line Explanations</h3><p>Every charge on your bill explained in plain English. No more confusing jargon or hidden fees.</p></div>
+        <div class="feature-card"><div class="feature-icon"><svg fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.5"><path stroke-linecap="round" stroke-linejoin="round" d="M12 9v3.75m-9.303 3.376c-.866 1.5.217 3.374 1.948 3.374h14.71c1.73 0 2.813-1.874 1.948-3.374L13.949 3.378c-.866-1.5-3.032-1.5-3.898 0L2.697 16.126zM12 15.75h.007v.008H12v-.008z"/></svg></div><h3>Hidden Fee Detection</h3><p>Our AI spots unusual fees, duplicate charges, and sudden price increases you might have missed.</p></div>
+        <div class="feature-card"><div class="feature-icon"><svg fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.5"><path stroke-linecap="round" stroke-linejoin="round" d="M2.25 18.75a60.07 60.07 0 0115.797 2.101c.727.198 1.453-.342 1.453-1.096V18.75M3.75 4.5v.75A.75.75 0 013 6h-.75m0 0v-.375c0-.621.504-1.125 1.125-1.125H20.25M2.25 6v9m18-10.5v.75c0 .414.336.75.75.75h.75m-1.5-1.5h.375c.621 0 1.125.504 1.125 1.125v9.75c0 .621-.504 1.125-1.125 1.125h-.375m1.5-1.5H21a.75.75 0 00-.75.75v.75m0 0H3.75m0 0h-.375a1.125 1.125 0 01-1.125-1.125V15m1.5 1.5v-.75A.75.75 0 003 15h-.75M15 10.5a3 3 0 11-6 0 3 3 0 016 0zm3 0h.008v.008H18V10.5zm-12 0h.008v.008H6V10.5z"/></svg></div><h3>Smart Savings Tips</h3><p>Get personalized recommendations to reduce your bills, from negotiation scripts to cheaper alternatives.</p></div>
+        <div class="feature-card"><div class="feature-icon"><svg fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.5"><path stroke-linecap="round" stroke-linejoin="round" d="M19.5 14.25v-2.625a3.375 3.375 0 00-3.375-3.375h-1.5A1.125 1.125 0 0113.5 7.125v-1.5a3.375 3.375 0 00-3.375-3.375H8.25m0 12.75h7.5m-7.5 3H12M10.5 2.25H5.625c-.621 0-1.125.504-1.125 1.125v17.25c0 .621.504 1.125 1.125 1.125h12.75c.621 0 1.125-.504 1.125-1.125V11.25a9 9 0 00-9-9z"/></svg></div><h3>Bill Type Support</h3><p>Works with utility bills, phone bills, internet bills, insurance statements, credit card bills, and more.</p></div>
+        <div class="feature-card"><div class="feature-icon"><svg fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.5"><path stroke-linecap="round" stroke-linejoin="round" d="M12 18v-5.25m0 0a6.01 6.01 0 001.5-.189m-1.5.189a6.01 6.01 0 01-1.5-.189m3.75 7.478a12.06 12.06 0 01-4.5 0m3.75 2.383a14.406 14.406 0 01-3 0M14.25 18v-.192c0-.983.658-1.823 1.508-2.316a7.5 7.5 0 10-7.517 0c.85.493 1.509 1.333 1.509 2.316V18"/></svg></div><h3>Kid-Friendly Summaries</h3><p>Our AI explains your entire bill as if talking to a 12-year-old. No confusing financial terms.</p></div>
+        <div class="feature-card"><div class="feature-icon"><svg fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.5"><path stroke-linecap="round" stroke-linejoin="round" d="M2.25 18L9 11.25l4.306 4.307a11.95 11.95 0 015.814-5.519l2.74-1.22m0 0l-5.94-2.28m5.94 2.28l-2.28 5.941"/></svg></div><h3>Track Your History</h3><p>Save all your analyses in one dashboard. Compare bills over time and track your savings progress.</p></div>
+      </div>
+    </div>
+  </section>
+  <section style="border-top:1px solid var(--border);padding:80px 0">
+    <div class="container">
+      <div style="text-align:center;max-width:500px;margin:0 auto">
+        <h2 class="text-3xl font-bold tracking-tight">Loved by thousands</h2>
+        <p class="text-muted mt-3 text-lg">See what our users are saying about their experience.</p>
+      </div>
+      <div class="testimonial-grid">
+        <div class="testimonial-card">
+          <div class="stars"><svg viewBox="0 0 20 20"><path d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.07 3.292a1 1 0 00.95.69h3.462c.969 0 1.371 1.24.588 1.81l-2.8 2.034a1 1 0 00-.364 1.118l1.07 3.292c.3.921-.755 1.688-1.54 1.118l-2.8-2.034a1 1 0 00-1.175 0l-2.8 2.034c-.784.57-1.838-.197-1.539-1.118l1.07-3.292a1 1 0 00-.364-1.118L2.98 8.72c-.783-.57-.38-1.81.588-1.81h3.461a1 1 0 00.951-.69l1.07-3.292z"/></svg><svg viewBox="0 0 20 20"><path d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.07 3.292a1 1 0 00.95.69h3.462c.969 0 1.371 1.24.588 1.81l-2.8 2.034a1 1 0 00-.364 1.118l1.07 3.292c.3.921-.755 1.688-1.54 1.118l-2.8-2.034a1 1 0 00-1.175 0l-2.8 2.034c-.784.57-1.838-.197-1.539-1.118l1.07-3.292a1 1 0 00-.364-1.118L2.98 8.72c-.783-.57-.38-1.81.588-1.81h3.461a1 1 0 00.951-.69l1.07-3.292z"/></svg><svg viewBox="0 0 20 20"><path d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.07 3.292a1 1 0 00.95.69h3.462c.969 0 1.371 1.24.588 1.81l-2.8 2.034a1 1 0 00-.364 1.118l1.07 3.292c.3.921-.755 1.688-1.54 1.118l-2.8-2.034a1 1 0 00-1.175 0l-2.8 2.034c-.784.57-1.838-.197-1.539-1.118l1.07-3.292a1 1 0 00-.364-1.118L2.98 8.72c-.783-.57-.38-1.81.588-1.81h3.461a1 1 0 00.951-.69l1.07-3.292z"/></svg><svg viewBox="0 0 20 20"><path d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.07 3.292a1 1 0 00.95.69h3.462c.969 0 1.371 1.24.588 1.81l-2.8 2.034a1 1 0 00-.364 1.118l1.07 3.292c.3.921-.755 1.688-1.54 1.118l-2.8-2.034a1 1 0 00-1.175 0l-2.8 2.034c-.784.57-1.838-.197-1.539-1.118l1.07-3.292a1 1 0 00-.364-1.118L2.98 8.72c-.783-.57-.38-1.81.588-1.81h3.461a1 1 0 00.951-.69l1.07-3.292z"/></svg><svg viewBox="0 0 20 20"><path d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.07 3.292a1 1 0 00.95.69h3.462c.969 0 1.371 1.24.588 1.81l-2.8 2.034a1 1 0 00-.364 1.118l1.07 3.292c.3.921-.755 1.688-1.54 1.118l-2.8-2.034a1 1 0 00-1.175 0l-2.8 2.034c-.784.57-1.838-.197-1.539-1.118l1.07-3.292a1 1 0 00-.364-1.118L2.98 8.72c-.783-.57-.38-1.81.588-1.81h3.461a1 1 0 00.951-.69l1.07-3.292z"/></svg></div>
+          <p>&ldquo;I had no idea my internet bill had been slowly increasing for 2 years. BillBuddy caught it immediately and I saved $360/year.&rdquo;</p>
+          <div class="author"><span class="name">Sarah Johnson</span><br><span class="role">Homeowner</span></div>
+        </div>
+        <div class="testimonial-card">
+          <div class="stars"><svg viewBox="0 0 20 20"><path d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.07 3.292a1 1 0 00.95.69h3.462c.969 0 1.371 1.24.588 1.81l-2.8 2.034a1 1 0 00-.364 1.118l1.07 3.292c.3.921-.755 1.688-1.54 1.118l-2.8-2.034a1 1 0 00-1.175 0l-2.8 2.034c-.784.57-1.838-.197-1.539-1.118l1.07-3.292a1 1 0 00-.364-1.118L2.98 8.72c-.783-.57-.38-1.81.588-1.81h3.461a1 1 0 00.951-.69l1.07-3.292z"/></svg><svg viewBox="0 0 20 20"><path d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.07 3.292a1 1 0 00.95.69h3.462c.969 0 1.371 1.24.588 1.81l-2.8 2.034a1 1 0 00-.364 1.118l1.07 3.292c.3.921-.755 1.688-1.54 1.118l-2.8-2.034a1 1 0 00-1.175 0l-2.8 2.034c-.784.57-1.838-.197-1.539-1.118l1.07-3.292a1 1 0 00-.364-1.118L2.98 8.72c-.783-.57-.38-1.81.588-1.81h3.461a1 1 0 00.951-.69l1.07-3.292z"/></svg><svg viewBox="0 0 20 20"><path d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.07 3.292a1 1 0 00.95.69h3.462c.969 0 1.371 1.24.588 1.81l-2.8 2.034a1 1 0 00-.364 1.118l1.07 3.292c.3.921-.755 1.688-1.54 1.118l-2.8-2.034a1 1 0 00-1.175 0l-2.8 2.034c-.784.57-1.838-.197-1.539-1.118l1.07-3.292a1 1 0 00-.364-1.118L2.98 8.72c-.783-.57-.38-1.81.588-1.81h3.461a1 1 0 00.951-.69l1.07-3.292z"/></svg><svg viewBox="0 0 20 20"><path d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.07 3.292a1 1 0 00.95.69h3.462c.969 0 1.371 1.24.588 1.81l-2.8 2.034a1 1 0 00-.364 1.118l1.07 3.292c.3.921-.755 1.688-1.54 1.118l-2.8-2.034a1 1 0 00-1.175 0l-2.8 2.034c-.784.57-1.838-.197-1.539-1.118l1.07-3.292a1 1 0 00-.364-1.118L2.98 8.72c-.783-.57-.38-1.81.588-1.81h3.461a1 1 0 00.951-.69l1.07-3.292z"/></svg><svg viewBox="0 0 20 20"><path d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.07 3.292a1 1 0 00.95.69h3.462c.969 0 1.371 1.24.588 1.81l-2.8 2.034a1 1 0 00-.364 1.118l1.07 3.292c.3.921-.755 1.688-1.54 1.118l-2.8-2.034a1 1 0 00-1.175 0l-2.8 2.034c-.784.57-1.838-.197-1.539-1.118l1.07-3.292a1 1 0 00-.364-1.118L2.98 8.72c-.783-.57-.38-1.81.588-1.81h3.461a1 1 0 00.951-.69l1.07-3.292z"/></svg></div>
+          <p>&ldquo;The AI explanation is incredible. It breaks down complicated insurance jargon into things I can actually understand. Highly recommended.&rdquo;</p>
+          <div class="author"><span class="name">Michael Chen</span><br><span class="role">Freelancer</span></div>
+        </div>
+        <div class="testimonial-card">
+          <div class="stars"><svg viewBox="0 0 20 20"><path d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.07 3.292a1 1 0 00.95.69h3.462c.969 0 1.371 1.24.588 1.81l-2.8 2.034a1 1 0 00-.364 1.118l1.07 3.292c.3.921-.755 1.688-1.54 1.118l-2.8-2.034a1 1 0 00-1.175 0l-2.8 2.034c-.784.57-1.838-.197-1.539-1.118l1.07-3.292a1 1 0 00-.364-1.118L2.98 8.72c-.783-.57-.38-1.81.588-1.81h3.461a1 1 0 00.951-.69l1.07-3.292z"/></svg><svg viewBox="0 0 20 20"><path d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.07 3.292a1 1 0 00.95.69h3.462c.969 0 1.371 1.24.588 1.81l-2.8 2.034a1 1 0 00-.364 1.118l1.07 3.292c.3.921-.755 1.688-1.54 1.118l-2.8-2.034a1 1 0 00-1.175 0l-2.8 2.034c-.784.57-1.838-.197-1.539-1.118l1.07-3.292a1 1 0 00-.364-1.118L2.98 8.72c-.783-.57-.38-1.81.588-1.81h3.461a1 1 0 00.951-.69l1.07-3.292z"/></svg><svg viewBox="0 0 20 20"><path d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.07 3.292a1 1 0 00.95.69h3.462c.969 0 1.371 1.24.588 1.81l-2.8 2.034a1 1 0 00-.364 1.118l1.07 3.292c.3.921-.755 1.688-1.54 1.118l-2.8-2.034a1 1 0 00-1.175 0l-2.8 2.034c-.784.57-1.838-.197-1.539-1.118l1.07-3.292a1 1 0 00-.364-1.118L2.98 8.72c-.783-.57-.38-1.81.588-1.81h3.461a1 1 0 00.951-.69l1.07-3.292z"/></svg><svg viewBox="0 0 20 20"><path d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.07 3.292a1 1 0 00.95.69h3.462c.969 0 1.371 1.24.588 1.81l-2.8 2.034a1 1 0 00-.364 1.118l1.07 3.292c.3.921-.755 1.688-1.54 1.118l-2.8-2.034a1 1 0 00-1.175 0l-2.8 2.034c-.784.57-1.838-.197-1.539-1.118l1.07-3.292a1 1 0 00-.364-1.118L2.98 8.72c-.783-.57-.38-1.81.588-1.81h3.461a1 1 0 00.951-.69l1.07-3.292z"/></svg></div>
+          <p>&ldquo;I upload all my business bills here. It's saved me thousands by finding duplicate charges and suggesting better vendor options.&rdquo;</p>
+          <div class="author"><span class="name">Emily Rodriguez</span><br><span class="role">Small Business Owner</span></div>
+        </div>
+      </div>
+    </div>
+  </section>
+  <section id="pricing" style="border-top:1px solid var(--border);padding:80px 0">
+    <div class="container">
+      <div style="text-align:center;max-width:500px;margin:0 auto">
+        <h2 class="text-3xl font-bold tracking-tight">Simple, transparent pricing</h2>
+        <p class="text-muted mt-3 text-lg">Start free. Upgrade when you need more.</p>
+      </div>
+      <div class="pricing-grid">
+        <div class="pricing-card">
+          <h3 style="font-size:20px;font-weight:600">Free</h3>
+          <p style="font-size:14px;color:var(--muted-fg);margin-top:4px">Perfect for trying out BillBuddy</p>
+          <div class="price">$0</div>
+          <ul>
+            <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7"/></svg>5 bill analyses per month</li>
+            <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7"/></svg>Basic charge explanations</li>
+            <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7"/></svg>AI summary</li>
+            <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7"/></svg>Email support</li>
+          </ul>
+          <button class="btn btn-outline btn-block" onclick="showPage('register')">Get Started</button>
+        </div>
+        <div class="pricing-card popular">
+          <div class="popular-badge">Most Popular</div>
+          <h3 style="font-size:20px;font-weight:600">Pro</h3>
+          <p style="font-size:14px;color:var(--muted-fg);margin-top:4px">For regular bill monitoring</p>
+          <div class="price">$9 <span style="font-size:14px;color:var(--muted-fg);font-weight:400">/month</span></div>
+          <ul>
+            <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7"/></svg>Unlimited bill analyses</li>
+            <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7"/></svg>Advanced fee detection</li>
+            <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7"/></svg>Savings recommendations</li>
+            <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7"/></svg>Historical tracking</li>
+            <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7"/></svg>Priority support</li>
+          </ul>
+          <button class="btn btn-primary btn-block" onclick="showPage('register')">Start Free Trial</button>
+        </div>
+        <div class="pricing-card">
+          <h3 style="font-size:20px;font-weight:600">Family</h3>
+          <p style="font-size:14px;color:var(--muted-fg);margin-top:4px">For households and families</p>
+          <div class="price">$19 <span style="font-size:14px;color:var(--muted-fg);font-weight:400">/month</span></div>
+          <ul>
+            <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7"/></svg>Everything in Pro</li>
+            <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7"/></svg>Up to 5 family members</li>
+            <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7"/></svg>Shared dashboard</li>
+            <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7"/></svg>Bill comparison tools</li>
+            <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7"/></svg>Annual savings report</li>
+          </ul>
+          <button class="btn btn-outline btn-block" onclick="showPage('register')">Start Free Trial</button>
+        </div>
+      </div>
+    </div>
+  </section>
+</main>
+
+<!-- ANALYZE PAGE -->
+<main id="page-analyze" class="tab">
+  <section style="padding:80px 0">
+    <div class="container" style="max-width:640px">
+      <div style="text-align:center;margin-bottom:32px">
+        <h1 class="text-3xl font-bold tracking-tight">Upload Your Bill</h1>
+        <p class="text-muted mt-2 text-lg">We'll analyze every charge and explain it in plain English.</p>
+      </div>
+      <div class="tier-select" style="margin-bottom:12px">
+        <button class="tier-btn active" onclick="setTier('free')" id="tierFreeBtn">Free (5/day)</button>
+        <button class="tier-btn" onclick="setTier('pro')" id="tierProBtn">Pro</button>
+        <button class="tier-btn" onclick="setTier('family')" id="tierFamilyBtn">Family</button>
+      </div>
+      <div id="freeUsageBadge" class="usage-badge free">Checking server...</div>
+      <div id="subscriptionBadge" class="hidden" style="margin-bottom:16px"></div>
+      <div style="text-align:center;margin:16px 0">
+        <button class="btn btn-outline btn-sm" onclick="loadDemo()"> Use Demo</button>
+      </div>
+      <div class="upload-zone" id="uploadZone" onclick="document.getElementById('fileInput').click()">
+        <div class="upload-icon"><svg fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.5"><path stroke-linecap="round" stroke-linejoin="round" d="M3 16.5v2.25A2.25 2.25 0 005.25 21h13.5A2.25 2.25 0 0021 18.75V16.5m-13.5-9L12 3m0 0l4.5 4.5M12 3v13.5"/></svg></div>
+        <p><span>Click to upload</span> or drag and drop</p>
+        <p class="sub">PDF, PNG, JPG (max 16MB) — or paste text below</p>
+      </div>
+      <input type="file" id="fileInput" accept=".pdf,.png,.jpg,.jpeg" style="display:none" onchange="handleFile(this)">
+      <div style="margin-top:24px">
+        <div style="display:flex;align-items:center;gap:12px;margin-bottom:8px">
+          <div style="flex:1;height:1px;background:var(--border)"></div>
+          <span class="text-sm text-muted">or paste bill text directly</span>
+          <div style="flex:1;height:1px;background:var(--border)"></div>
+        </div>
+        <textarea id="billText" class="input" placeholder="Paste your bill text here...&#10;&#10;Example:&#10;ACME Internet Services&#10;Monthly Service Fee: $49.99&#10;Equipment Rental: $12.00&#10;Taxes & Fees: $8.47&#10;Total Due: $70.46&#10;Due Date: 04/15/2026"></textarea>
+      </div>
+      <div id="progressArea" class="hidden" style="margin-top:24px">
+        <div style="display:flex;justify-content:space-between;font-size:14px;margin-bottom:8px">
+          <span class="text-muted" id="progressLabel">Analyzing bill...</span>
+          <span id="progressPercent">0%</span>
+        </div>
+        <div class="progress-bar"><div id="progressFill" style="width:0%"></div></div>
+      </div>
+      <div style="display:flex;gap:8px;margin-top:24px;flex-wrap:wrap">
+        <button id="analyzeFreeBtn" class="btn btn-primary btn-lg" style="flex:1;min-width:140px" onclick="startFreeAnalysis()">
+          <span class="spinner-dark hidden" id="freeSpinner"></span>
+          <span id="freeBtnText">Analyze Free</span>
+        </button>
+        <button id="analyzeProBtn" class="btn btn-outline btn-lg" style="flex:1;min-width:140px" onclick="startProAnalysis()">
+          <span class="spinner-dark hidden" id="proSpinner"></span>
+          <span id="proBtnText">Analyze Pro</span>
+        </button>
+        <button id="analyzeFamilyBtn" class="btn btn-outline btn-lg" style="flex:1;min-width:140px" onclick="startFamilyAnalysis()">
+          <span class="spinner-dark hidden" id="familySpinner"></span>
+          <span id="familyBtnText">Analyze Family</span>
+        </button>
+      </div>
+      <div style="display:grid;grid-template-columns:1fr 1fr 1fr;gap:12px;margin-top:40px">
+        <div style="text-align:center;padding:16px;border:1px solid var(--border);border-radius:10px">
+          <div style="width:40px;height:40px;margin:0 auto 8px;border-radius:8px;background:rgba(15,23,42,.04);display:flex;align-items:center;justify-content:center;color:var(--primary)">
+            <svg width="20" height="20" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.5"><path stroke-linecap="round" stroke-linejoin="round" d="M9 12.75L11.25 15 15 9.75M21 12a9 9 0 11-18 0 9 9 0 0118 0z"/></svg>
+          </div>
+          <p class="font-medium" style="font-size:14px">Secure</p>
+          <p class="text-xs text-muted" style="margin-top:2px">256-bit encryption</p>
+        </div>
+        <div style="text-align:center;padding:16px;border:1px solid var(--border);border-radius:10px">
+          <div style="width:40px;height:40px;margin:0 auto 8px;border-radius:8px;background:rgba(15,23,42,.04);display:flex;align-items:center;justify-content:center;color:var(--primary)">
+            <svg width="20" height="20" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.5"><path stroke-linecap="round" stroke-linejoin="round" d="M3.75 13.5l10.5-11.25L12 10.5h8.25L9.75 21.75 12 13.5H3.75z"/></svg>
+          </div>
+          <p class="font-medium" style="font-size:14px">Fast</p>
+          <p class="text-xs text-muted" style="margin-top:2px">Usually under 30s</p>
+        </div>
+        <div style="text-align:center;padding:16px;border:1px solid var(--border);border-radius:10px">
+          <div style="width:40px;height:40px;margin:0 auto 8px;border-radius:8px;background:rgba(15,23,42,.04);display:flex;align-items:center;justify-content:center;color:var(--primary)">
+            <svg width="20" height="20" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.5"><path stroke-linecap="round" stroke-linejoin="round" d="M12 6v6h4.5m4.5 0a9 9 0 11-18 0 9 9 0 0118 0z"/></svg>
+          </div>
+          <p class="font-medium" style="font-size:14px">Save Results</p>
+          <p class="text-xs text-muted" style="margin-top:2px">Access anytime</p>
+        </div>
+      </div>
+    </div>
+  </section>
+</main>
+
+<!-- RESULTS PAGE -->
+<main id="page-results" class="tab">
+  <section style="padding:80px 0">
+    <div class="container" style="max-width:720px">
+      <div id="resultsContent">
+        <div style="text-align:center;padding:80px 0">
+          <div class="upload-icon" style="margin:0 auto 16px"><svg fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.5"><path stroke-linecap="round" stroke-linejoin="round" d="M9 12.75L11.25 15 15 9.75M21 12a9 9 0 11-18 0 9 9 0 0118 0z"/></svg></div>
+          <h2 class="text-xl font-semibold">No analysis loaded</h2>
+          <p class="text-muted mt-2">Upload a bill to see your analysis here.</p>
+          <button class="btn btn-primary mt-4" onclick="showPage('analyze')">Upload a Bill</button>
+        </div>
+      </div>
+    </div>
+  </section>
+</main>
+
+<!-- DASHBOARD PAGE -->
+<main id="page-dashboard" class="tab">
+  <section style="padding:80px 0">
+    <div class="container" style="max-width:860px">
+      <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:16px;margin-bottom:24px">
+        <div>
+          <h1 class="text-3xl font-bold tracking-tight">Dashboard</h1>
+          <p class="text-muted mt-1">Manage your bills and subscription.</p>
+        </div>
+        <button class="btn btn-primary" onclick="showPage('analyze')">
+          <svg width="16" height="16" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M12 4.5v15m7.5-7.5h-15"/></svg>
+          New Analysis
+        </button>
+      </div>
+      <div class="dash-tabs">
+        <button class="dash-tab active" onclick="switchDashTab(this,'history')">History</button>
+        <button class="dash-tab" onclick="switchDashTab(this,'subscription')">Subscription</button>
+        <button class="dash-tab" onclick="switchDashTab(this,'settings')">Settings</button>
+      </div>
+      <div id="dash-history">
+        <input type="text" class="input" style="max-width:400px;margin-bottom:20px" placeholder="Search bills..." oninput="renderDashboard(this.value)">
+        <div id="billList"></div>
+      </div>
+      <div id="dash-subscription" class="hidden">
+        <div id="subscriptionContent" class="card p-6" style="max-width:500px">
+          <h2 class="font-semibold text-lg mb-4">Subscription</h2>
+          <div id="subFreeInfo">
+            <div class="sub-card">
+              <p class="text-sm text-muted">Current Plan</p>
+              <div class="price">Free</div>
+              <p class="text-sm text-muted">5 analyses per day</p>
+              <p class="text-sm text-muted mt-2">Register an account to get started.</p>
+            </div>
+          </div>
+          <div id="subPaidInfo" class="hidden">
+            <div class="sub-card">
+              <p class="text-sm text-muted">Current Plan</p>
+              <div class="price" id="subTierName">Pro</div>
+              <p class="text-sm text-muted" id="subTierDesc">Unlimited analyses</p>
+              <span class="badge badge-success mt-2" id="subActiveBadge">Active</span>
+            </div>
+          </div>
+          <hr style="border:none;border-top:1px solid var(--border);margin:24px 0">
+          <h3 class="font-semibold mb-3">Upgrade</h3>
+          <div style="display:flex;gap:12px;flex-wrap:wrap">
+            <button class="btn btn-outline" onclick="upgradeTo('pro')" style="flex:1;min-width:120px">
+              <div><span class="font-semibold">Pro</span><br><span class="text-xs text-muted">$9/mo — Unlimited</span></div>
+            </button>
+            <button class="btn btn-primary" onclick="upgradeTo('family')" style="flex:1;min-width:120px">
+              <div><span class="font-semibold">Family</span><br><span class="text-xs" style="opacity:.8">$19/mo — For everyone</span></div>
+            </button>
+          </div>
+        </div>
+      </div>
+      <div id="dash-settings" class="hidden">
+        <div style="display:flex;flex-direction:column;gap:20px;max-width:500px">
+          <div class="card p-6">
+            <h2 class="font-semibold text-lg mb-2"> Server Status</h2>
+            <p class="text-sm text-muted mb-3">Make sure the Python server is running on <code>localhost:8000</code></p>
+            <button class="btn btn-outline btn-sm" onclick="checkServerStatus()">Test Connection</button>
+            <span id="serverStatus" class="text-sm" style="margin-left:8px"></span>
+          </div>
+          <div class="card p-6">
+            <h2 class="font-semibold text-lg mb-3">Profile</h2>
+            <div id="settingsNotSignedIn" class="text-sm text-muted">Not signed in. <a href="#" onclick="showPage('login')" style="color:var(--info);font-weight:500">Sign in</a></div>
+            <div id="settingsSignedIn" class="hidden">
+              <div style="margin-bottom:16px">
+                <label style="font-size:14px;font-weight:500">Name</label>
+                <div style="display:flex;gap:8px;margin-top:4px">
+                  <input type="text" id="settingsName" class="input" value="">
+                  <button class="btn btn-primary btn-sm" onclick="saveName()">Save</button>
+                </div>
+                <p id="settingsNameStatus" class="text-xs text-muted mt-1" style="display:none"></p>
+              </div>
+              <div>
+                <label style="font-size:14px;font-weight:500">Email</label>
+                <p class="text-sm mt-1" id="settingsEmail" style="color:var(--muted-fg)"></p>
+              </div>
+            </div>
+            <hr style="border:none;border-top:1px solid var(--border);margin:20px 0">
+            <h2 class="font-semibold text-lg mb-3">Change Password</h2>
+            <div id="passwordSection" class="hidden">
+              <div style="margin-bottom:12px">
+                <label style="font-size:14px;font-weight:500">Current Password</label>
+                <input type="password" id="currentPassword" class="input mt-1" placeholder="Current password">
+              </div>
+              <div style="margin-bottom:12px">
+                <label style="font-size:14px;font-weight:500">New Password</label>
+                <input type="password" id="newPassword" class="input mt-1" placeholder="At least 6 characters">
+              </div>
+              <button class="btn btn-primary btn-sm" onclick="changePassword()">Update Password</button>
+              <p id="passwordStatus" class="text-xs mt-2" style="display:none"></p>
+            </div>
+            <hr style="border:none;border-top:1px solid var(--border);margin:20px 0">
+            <h2 class="font-semibold text-lg mb-3">Test Subscription Toggle</h2>
+            <p class="text-sm text-muted mb-3">Manually switch between tiers for testing (no Stripe needed).</p>
+            <div id="subToggleSection" class="hidden">
+              <div style="display:flex;gap:8px;flex-wrap:wrap">
+                <button class="btn btn-outline btn-sm" onclick="toggleSub('free')">Set Free</button>
+                <button class="btn btn-outline btn-sm" onclick="toggleSub('pro')">Set Pro</button>
+                <button class="btn btn-outline btn-sm" onclick="toggleSub('family')">Set Family</button>
+              </div>
+              <p id="subToggleStatus" class="text-xs mt-2" style="display:none"></p>
+            </div>
+            <hr style="border:none;border-top:1px solid var(--border);margin:20px 0">
+            <h2 class="font-semibold text-lg mb-2">Sign Out</h2>
+            <button class="btn btn-outline btn-sm" onclick="logout()" id="logoutBtn" style="display:none">Sign Out</button>
+            <hr style="border:none;border-top:1px solid var(--border);margin:20px 0">
+            <h2 class="font-semibold text-lg mb-2">Data</h2>
+            <p class="text-sm text-muted mb-3">All your bill analyses are stored locally.</p>
+            <button class="btn btn-outline btn-sm" onclick="if(confirm('Delete all saved analyses?')){localStorage.removeItem('billbuddy_bills');localStorage.removeItem('billbuddy_token');renderDashboard();showToast('All data cleared','info');location.reload()}">Clear All Data & Sign Out</button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+</main>
+
+<!-- LOGIN PAGE -->
+<main id="page-login" class="tab">
+  <div class="container">
+    <div class="auth-card">
+      <div class="logo" style="justify-content:center;margin-bottom:16px">
+        <span class="logo-icon"><svg fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M12 6v12m-3-2.818l.879.659c1.171.879 3.07.879 4.242 0 1.172-.879 1.172-2.303 0-3.182C13.536 12.219 12.768 12 12 12c-.725 0-1.45-.22-2.003-.659-1.106-.879-1.106-2.303 0-3.182s2.9-.879 4.006 0l.415.33M21 12a9 9 0 11-18 0 9 9 0 0118 0z"/></svg></span>
+      </div>
+      <h1>Welcome back</h1>
+      <p class="subtitle">Sign in to your BillBuddy account</p>
+      <form onsubmit="handleLogin(event)">
+        <div style="margin-bottom:16px">
+          <label style="font-size:14px;font-weight:500">Email</label>
+          <input type="email" id="loginEmail" class="input mt-1" placeholder="you@example.com" required>
+        </div>
+        <div style="margin-bottom:8px">
+          <label style="font-size:14px;font-weight:500">Password</label>
+          <input type="password" id="loginPassword" class="input mt-1" placeholder="Enter your password" required>
+        </div>
+        <p class="auth-error" id="loginError"></p>
+        <button class="btn btn-primary btn-block btn-lg" id="loginBtn" style="margin-top:16px">Sign In</button>
+      </form>
+      <p class="footer-text">Don't have an account? <a href="#" onclick="showPage('register')">Sign up</a></p>
+    </div>
+  </div>
+</main>
+
+<!-- REGISTER PAGE -->
+<main id="page-register" class="tab">
+  <div class="container">
+    <div class="auth-card">
+      <div class="logo" style="justify-content:center;margin-bottom:16px">
+        <span class="logo-icon"><svg fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M12 6v12m-3-2.818l.879.659c1.171.879 3.07.879 4.242 0 1.172-.879 1.172-2.303 0-3.182C13.536 12.219 12.768 12 12 12c-.725 0-1.45-.22-2.003-.659-1.106-.879-1.106-2.303 0-3.182s2.9-.879 4.006 0l.415.33M21 12a9 9 0 11-18 0 9 9 0 0118 0z"/></svg></span>
+      </div>
+      <h1>Create an account</h1>
+      <p class="subtitle">Start analyzing your bills for free</p>
+      <form onsubmit="handleRegister(event)">
+        <div style="margin-bottom:16px">
+          <label style="font-size:14px;font-weight:500">Full Name</label>
+          <input type="text" id="registerName" class="input mt-1" placeholder="John Doe" required>
+        </div>
+        <div style="margin-bottom:16px">
+          <label style="font-size:14px;font-weight:500">Email</label>
+          <input type="email" id="registerEmail" class="input mt-1" placeholder="you@example.com" required>
+        </div>
+        <div style="margin-bottom:8px">
+          <label style="font-size:14px;font-weight:500">Password</label>
+          <input type="password" id="registerPassword" class="input mt-1" placeholder="Create a strong password" required minlength="6">
+        </div>
+        <p class="auth-error" id="registerError"></p>
+        <button class="btn btn-primary btn-block btn-lg" id="registerBtn" style="margin-top:16px">Create Account</button>
+      </form>
+      <p class="footer-text">Already have an account? <a href="#" onclick="showPage('login')">Sign in</a></p>
+    </div>
+  </div>
+</main>
+
+</main>
+
+<!-- FOOTER -->
+<footer>
+  <div class="container">
+    <div class="grid">
+      <div>
+        <a href="#" onclick="showPage('landing')" class="logo" style="font-size:18px">
+          <span class="logo-icon" style="width:28px;height:28px"><svg width="16" height="16" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M12 6v12m-3-2.818l.879.659c1.171.879 3.07.879 4.242 0 1.172-.879 1.172-2.303 0-3.182C13.536 12.219 12.768 12 12 12c-.725 0-1.45-.22-2.003-.659-1.106-.879-1.106-2.303 0-3.182s2.9-.879 4.006 0l.415.33M21 12a9 9 0 11-18 0 9 9 0 0118 0z"/></svg></span>
+          BillBuddy
+        </a>
+        <p class="text-sm text-muted mt-2">Understand every bill. Stop overpaying.</p>
+      </div>
+      <div><h3 class="font-semibold text-sm">Product</h3><ul style="list-style:none;margin-top:12px;display:flex;flex-direction:column;gap:8px"><li><a href="#" class="text-sm text-muted" onclick="showPage('landing',true)">Features</a></li><li><a href="#" class="text-sm text-muted" onclick="showPage('landing',true)">Pricing</a></li></ul></div>
+      <div><h3 class="font-semibold text-sm">Company</h3><ul style="list-style:none;margin-top:12px;display:flex;flex-direction:column;gap:8px"><li><span class="text-sm text-muted">About</span></li><li><span class="text-sm text-muted">Blog</span></li><li><span class="text-sm text-muted">Contact</span></li></ul></div>
+      <div><h3 class="font-semibold text-sm">Legal</h3><ul style="list-style:none;margin-top:12px;display:flex;flex-direction:column;gap:8px"><li><span class="text-sm text-muted">Privacy</span></li><li><span class="text-sm text-muted">Terms</span></li></ul></div>
+    </div>
+    <div style="border-top:1px solid var(--border);margin-top:32px;padding-top:24px;text-align:center">
+      <p class="text-xs text-muted">&copy; 2026 BillBuddy. All rights reserved.</p>
+    </div>
+  </div>
+</footer>
+
+<!-- Toast -->
+<div id="toast" class="toast"></div>
+
+<script>
+// Change this to your Railway URL when deployed!
+// On Netlify, set an env variable API_URL in Site settings.
+const API_URL = (typeof __API_URL__ !== 'undefined' && __API_URL__)
+  ? __API_URL__
+  : (window.location.hostname === 'localhost' || window.location.hostname === '127.0.0.1')
+    ? API_URL
+    : API_URL; // ← change this to your Railway URL when deployed!
+
+const DEMO_BILL = {
+  summary: { billType: "Internet", provider: "Comcast Xfinity", totalAmount: 89.99, dueDate: "2026-04-15", billingPeriod: "March 1-31, 2026", accountNumber: "ABC-12345-XYZ" },
+  charges: [
+    { name: "Internet 300Mbps", amount: 49.99, explanation: "Your base internet plan.", isRecurring: true, category: "Service" },
+    { name: "Equipment Rental", amount: 15.00, explanation: "Monthly modem/router rental. Buy your own to save.", isRecurring: true, category: "Equipment" },
+    { name: "TV Starter Package", amount: 10.00, explanation: "Basic cable TV channels.", isRecurring: true, category: "Service" },
+    { name: "Broadcast TV Fee", amount: 8.50, explanation: "Fee for local TV station access.", isRecurring: true, category: "Fee" },
+    { name: "Regional Sports Fee", amount: 5.50, explanation: "Sports channels fee.", isRecurring: true, category: "Fee" },
+    { name: "Taxes & Fees", amount: 3.00, explanation: "Government taxes and fees.", isRecurring: false, category: "Tax" },
+    { name: "Late Fee (waived)", amount: -2.00, explanation: "Late fee waived this month.", isRecurring: false, category: "Fee" }
+  ],
+  issues: [
+    { type: "price_increase", title: "Internet Price Increased $5/mo", description: "From $44.99 to $49.99.", severity: "medium", amount: 60 },
+    { type: "unusual_fee", title: "TV Package Not Used", description: "$10/mo for TV you don't watch.", severity: "low", amount: 120 },
+    { type: "suspicious_item", title: "Regional Sports Fee", description: "$5.50/mo sports fee with no sports channels.", severity: "high", amount: 66 }
+  ],
+  savings: [
+    { category: "Hardware", title: "Buy Your Own Modem", description: "Stop renting for $15/mo. Buy one for ~$80.", potentialSavings: 180, difficulty: "easy" },
+    { category: "Service", title: "Drop TV Package", description: "Saves $10/mo plus broadcast/sports fees.", potentialSavings: 288, difficulty: "easy" },
+    { category: "Negotiation", title: "Call for Promo Rate", description: "Ask for retention offer, likely $35/mo for 12mo.", potentialSavings: 180, difficulty: "medium" }
+  ],
+  aiExplanation: "This is your Comcast Xfinity internet bill. You pay $49.99 for internet, but extras add $40 more. You're renting equipment for $15 that you could buy once. You have a TV package you don't watch plus sports fees. Call to negotiate or switch providers."
+};
+
+const SAMPLE_TEXT = `ACME Internet Services\nAccount: ABC-12345-XYZ\nStatement Period: March 1-31, 2026\n\nInternet 300Mbps: $49.99\nEquipment Rental: $15.00\nTV Starter Package: $10.00\nBroadcast TV Fee: $8.50\nRegional Sports Fee: $5.50\nTaxes & Regulatory Fees: $3.00\nLate Fee (waived): -$2.00\n\nTotal Due: $89.99\nDue Date: April 15, 2026`;
+
+let currentPage = 'landing';
+let isAnalyzing = false;
+let currentTier = 'free';
+let authToken = localStorage.getItem('billbuddy_token');
+let currentUser = null;
+
+document.addEventListener('DOMContentLoaded', () => {
+  loadSampleText();
+  renderDashboard();
+  checkAuth();
+  checkServerStatus();
+  fetchUsage();
+});
+
+function showPage(page, scrollToFeatures = false) {
+  document.querySelectorAll('.tab').forEach(t => t.classList.remove('active'));
+  document.getElementById('page-' + page).classList.add('active');
+  currentPage = page;
+  window.scrollTo(0, 0);
+  if (scrollToFeatures && page === 'landing') {
+    setTimeout(() => document.querySelector('.features-grid')?.scrollIntoView({ behavior: 'smooth' }), 100);
+  }
+  if (page === 'dashboard') renderDashboard();
+}
+
+// --- AUTH ---
+
+async function checkAuth() {
+  if (!authToken) { updateUI(); return; }
+  try {
+    const res = await fetch(API_URL + '/auth/me', {
+      headers: { 'Authorization': `Bearer ${authToken}` }
+    });
+    if (res.ok) {
+      currentUser = await res.json();
+      updateUI();
+      fetchUsage();
+      return;
+    }
+  } catch {}
+  logout();
+}
+
+function updateUI() {
+  if (currentUser) {
+    document.getElementById('authButtons').classList.add('hidden');
+    document.getElementById('userMenu').classList.remove('hidden');
+    document.getElementById('userAvatar').textContent = currentUser.name.charAt(0).toUpperCase();
+    document.getElementById('logoutBtn').style.display = 'inline-flex';
+    document.getElementById('settingsNotSignedIn').classList.add('hidden');
+    document.getElementById('settingsSignedIn').classList.remove('hidden');
+    document.getElementById('passwordSection').classList.remove('hidden');
+    document.getElementById('subToggleSection').classList.remove('hidden');
+    document.getElementById('settingsName').value = currentUser.name;
+    document.getElementById('settingsEmail').textContent = currentUser.email;
+  } else {
+    document.getElementById('authButtons').classList.remove('hidden');
+    document.getElementById('userMenu').classList.add('hidden');
+    document.getElementById('logoutBtn').style.display = 'none';
+    document.getElementById('settingsNotSignedIn').classList.remove('hidden');
+    document.getElementById('settingsSignedIn').classList.add('hidden');
+    document.getElementById('passwordSection').classList.add('hidden');
+    document.getElementById('subToggleSection').classList.add('hidden');
+  }
+}
+
+async function saveName() {
+  const name = document.getElementById('settingsName').value.trim();
+  if (!name) { showToast('Name cannot be empty.', 'error'); return; }
+  const status = document.getElementById('settingsNameStatus');
+  try {
+    const res = await fetch(API_URL + '/auth/profile', {
+      method: 'PUT', headers: { 'Content-Type': 'application/json', 'Authorization': 'Bearer ' + authToken },
+      body: JSON.stringify({ name })
+    });
+    if (!res.ok) { const d = await res.json(); throw new Error(d.detail); }
+    const data = await res.json();
+    currentUser.name = data.name;
+    updateUI();
+    status.textContent = 'Name updated!';
+    status.style.color = 'var(--success)';
+    status.style.display = 'block';
+    setTimeout(() => status.style.display = 'none', 2000);
+    showToast('Name updated!', 'success');
+  } catch (err) { showToast('Error: ' + err.message, 'error'); }
+}
+
+async function changePassword() {
+  const current = document.getElementById('currentPassword').value;
+  const newPass = document.getElementById('newPassword').value;
+  if (!current || !newPass) { showToast('Fill in both fields.', 'error'); return; }
+  if (newPass.length < 6) { showToast('New password must be at least 6 characters.', 'error'); return; }
+  const status = document.getElementById('passwordStatus');
+  try {
+    const res = await fetch(API_URL + '/auth/password', {
+      method: 'PUT', headers: { 'Content-Type': 'application/json', 'Authorization': 'Bearer ' + authToken },
+      body: JSON.stringify({ current_password: current, new_password: newPass })
+    });
+    if (!res.ok) { const d = await res.json(); throw new Error(d.detail); }
+    document.getElementById('currentPassword').value = '';
+    document.getElementById('newPassword').value = '';
+    status.textContent = 'Password changed successfully!';
+    status.style.color = 'var(--success)';
+    status.style.display = 'block';
+    setTimeout(() => status.style.display = 'none', 2000);
+    showToast('Password updated!', 'success');
+  } catch (err) { showToast('Error: ' + err.message, 'error'); }
+}
+
+async function toggleSub(tier) {
+  const status = document.getElementById('subToggleStatus');
+  try {
+    const res = await fetch(API_URL + '/auth/subscription/' + tier, {
+      method: 'POST', headers: { 'Authorization': 'Bearer ' + authToken }
+    });
+    if (!res.ok) { const d = await res.json(); throw new Error(d.detail); }
+    const data = await res.json();
+    currentUser.tier = data.tier;
+    updateUI();
+    status.textContent = 'Tier set to ' + tier + '. Refresh usage badge.';
+    status.style.color = 'var(--success)';
+    status.style.display = 'block';
+    fetchUsage();
+    setTimeout(() => status.style.display = 'none', 2000);
+    showToast('Subscription set to ' + tier, 'success');
+  } catch (err) { showToast('Error: ' + err.message, 'error'); }
+}
+
+function toggleDropdown() {
+  document.getElementById('userDropdown').classList.toggle('show');
+}
+document.addEventListener('click', (e) => {
+  if (!e.target.closest('.user-dropdown')) {
+    document.getElementById('userDropdown')?.classList.remove('show');
+  }
+});
+
+async function handleLogin(e) {
+  e.preventDefault();
+  const btn = document.getElementById('loginBtn');
+  const errEl = document.getElementById('loginError');
+  btn.disabled = true; btn.textContent = 'Signing in...'; errEl.style.display = 'none';
+  try {
+    const res = await fetch(API_URL + '/auth/login', {
+      method: 'POST', headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({ email: document.getElementById('loginEmail').value, password: document.getElementById('loginPassword').value })
+    });
+    if (!res.ok) { const d = await res.json(); throw new Error(d.detail || 'Login failed'); }
+    const data = await res.json();
+    authToken = data.token;
+    localStorage.setItem('billbuddy_token', authToken);
+    currentUser = data.user;
+    updateUI();
+    showToast('Welcome back, ' + currentUser.name + '!', 'success');
+    showPage('dashboard');
+  } catch (err) {
+    errEl.textContent = err.message; errEl.style.display = 'block';
+  } finally {
+    btn.disabled = false; btn.textContent = 'Sign In';
+  }
+}
+
+async function handleRegister(e) {
+  e.preventDefault();
+  const btn = document.getElementById('registerBtn');
+  const errEl = document.getElementById('registerError');
+  btn.disabled = true; btn.textContent = 'Creating account...'; errEl.style.display = 'none';
+  try {
+    const res = await fetch(API_URL + '/auth/register', {
+      method: 'POST', headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({
+        name: document.getElementById('registerName').value,
+        email: document.getElementById('registerEmail').value,
+        password: document.getElementById('registerPassword').value
+      })
+    });
+    if (!res.ok) { const d = await res.json(); throw new Error(d.detail || 'Registration failed'); }
+    const data = await res.json();
+    authToken = data.token;
+    localStorage.setItem('billbuddy_token', authToken);
+    currentUser = data.user;
+    updateUI();
+    showToast('Account created! Welcome ' + currentUser.name + '!', 'success');
+    showPage('dashboard');
+  } catch (err) {
+    errEl.textContent = err.message; errEl.style.display = 'block';
+  } finally {
+    btn.disabled = false; btn.textContent = 'Create Account';
+  }
+}
+
+function logout() {
+  authToken = null;
+  currentUser = null;
+  localStorage.removeItem('billbuddy_token');
+  updateUI();
+  showToast('Signed out.', 'info');
+  showPage('landing');
+}
+
+// --- UPGRADE ---
+
+function upgradeTo(tier) {
+  if (!authToken) {
+    showToast('Please sign in first to upgrade.', 'info');
+    showPage('login');
+    return;
+  }
+  window.open(API_URL + '/stripe/upgrade/' + tier, '_blank');
+  showToast('Redirected to Stripe checkout in a new tab.', 'info');
+}
+
+// --- FILE HANDLING ---
+function handleFile(input) {
+  const file = input.files[0];
+  if (!file) return;
+  const valid = ['application/pdf','image/png','image/jpeg','image/jpg'];
+  if (!valid.includes(file.type)) { showToast('Please upload a PDF, PNG, or JPG file.', 'error'); return; }
+  if (file.size > 16 * 1024 * 1024) { showToast('File too large (max 16MB).', 'error'); return; }
+  const zone = document.getElementById('uploadZone');
+  zone.classList.add('has-file');
+  zone.querySelector('p').innerHTML = `<span>${file.name}</span>`;
+  zone.querySelector('.sub').textContent = `${(file.size / 1024 / 1024).toFixed(1)} MB — ready to analyze`;
+  const reader = new FileReader();
+  reader.onload = (e) => { document.getElementById('billText').value = e.target.result; };
+  reader.readAsText(file);
+}
+
+// --- TIER SELECTION ---
+function setTier(tier) {
+  currentTier = tier;
+  document.getElementById('tierFreeBtn').classList.toggle('active', tier === 'free');
+  document.getElementById('tierProBtn').classList.toggle('active', tier === 'pro');
+  document.getElementById('tierFamilyBtn').classList.toggle('active', tier === 'family');
+}
+
+// --- SERVER ---
+async function checkServerStatus() {
+  const el = document.getElementById('serverStatus');
+  if (!el) return;
+  el.textContent = 'Checking...';
+  el.style.color = 'var(--muted-fg)';
+  try {
+    const res = await fetch(API_URL + '/');
+    if (res.ok) { el.textContent = '✓ Server running'; el.style.color = 'var(--success)'; }
+    else { el.textContent = ' Server error'; el.style.color = 'var(--destructive)'; }
+  } catch {
+    el.textContent = ' Server offline — run python3 billbuddy.py';
+    el.style.color = 'var(--destructive)';
+  }
+}
+
+async function fetchUsage() {
+  const badge = document.getElementById('freeUsageBadge');
+  if (!badge) return;
+  try {
+    const headers = {};
+    if (authToken) headers['Authorization'] = 'Bearer ' + authToken;
+    const res = await fetch(API_URL + '/usage', { headers });
+    if (!res.ok) { badge.textContent = 'Server offline'; badge.className = 'usage-badge'; return; }
+    const data = await res.json();
+    if (data.unlimited) {
+      badge.textContent = '' + (data.tier || 'Pro') + ' — Unlimited';
+      badge.className = 'usage-badge ' + (data.tier === 'family' ? 'family' : 'pro');
+      return;
+    }
+    badge.textContent = ` ${data.remaining}/${data.limit} free analyses remaining today`;
+    badge.className = 'usage-badge ' + (data.remaining > 0 ? 'free' : '');
+    if (data.remaining <= 0) { badge.style.background = '#fef2f2'; badge.style.color = '#dc2626'; }
+  } catch {
+    badge.textContent = ' Server offline';
+    badge.className = 'usage-badge';
+  }
+}
+
+function loadSampleText() {
+  document.getElementById('billText').placeholder = 'Paste your bill text here...\n\nExample:\nACME Internet Services\nMonthly Service Fee: $49.99\nEquipment Rental: $12.00\nTotal Due: $70.46\nDue Date: 04/15/2026';
+}
+
+// --- ANALYSIS ---
+function getHeaders() {
+  const h = { 'Content-Type': 'application/json' };
+  if (authToken) h['Authorization'] = 'Bearer ' + authToken;
+  return h;
+}
+
+async function startFreeAnalysis() {
+  const text = document.getElementById('billText').value.trim();
+  if (!text) { showToast('Please paste bill text or upload a file first.', 'error'); return; }
+  if (isAnalyzing) return;
+  setAnalyzingFree(true);
+  setAnalyzingPro(false);
+  setAnalyzingFamily(false);
+  try {
+    const res = await fetch(API_URL + '/analyze_free', {
+      method: 'POST', headers: getHeaders(), body: JSON.stringify({ text })
+    });
+    if (res.status === 429) {
+      const info = await res.json();
+      showToast(info.detail || 'Free limit reached. Upgrade or wait.', 'error');
+      fetchUsage(); return;
+    }
+    if (!res.ok) { const info = await res.json(); throw new Error(info.detail || 'Analysis failed'); }
+    const result = await res.json();
+    saveAnalysis(result); showResults(result);
+    showToast('Analysis complete!', 'success');
+    fetchUsage();
+  } catch (err) {
+    console.error(err);
+    showToast('Error: ' + err.message, 'error');
+  } finally { setAnalyzingFree(false); }
+}
+
+async function startProAnalysis() {
+  const text = document.getElementById('billText').value.trim();
+  if (!text) { showToast('Please paste bill text or upload a file first.', 'error'); return; }
+  if (isAnalyzing) return;
+  if (!authToken) { showToast('Please sign in to use Pro tier.', 'info'); showPage('login'); return; }
+  setAnalyzingPro(true);
+  setAnalyzingFree(false);
+  setAnalyzingFamily(false);
+  try {
+    const res = await fetch(API_URL + '/analyze_pro', {
+      method: 'POST', headers: getHeaders(), body: JSON.stringify({ text })
+    });
+    if (res.status === 402) {
+      showToast('Pro subscription required. Upgrade in Dashboard.', 'error');
+      return;
+    }
+    if (!res.ok) { const info = await res.json(); throw new Error(info.detail || 'Analysis failed'); }
+    const result = await res.json();
+    saveAnalysis(result); showResults(result);
+    showToast('Pro analysis complete!', 'success');
+  } catch (err) {
+    console.error(err);
+    showToast('Error: ' + err.message, 'error');
+  } finally { setAnalyzingPro(false); }
+}
+
+async function startFamilyAnalysis() {
+  const text = document.getElementById('billText').value.trim();
+  if (!text) { showToast('Please paste bill text or upload a file first.', 'error'); return; }
+  if (isAnalyzing) return;
+  if (!authToken) { showToast('Please sign in to use Family tier.', 'info'); showPage('login'); return; }
+  setAnalyzingFamily(true);
+  setAnalyzingFree(false);
+  setAnalyzingPro(false);
+  try {
+    const res = await fetch(API_URL + '/analyze_family', {
+      method: 'POST', headers: getHeaders(), body: JSON.stringify({ text })
+    });
+    if (res.status === 402) {
+      showToast('Family subscription required. Upgrade in Dashboard.', 'error');
+      return;
+    }
+    if (!res.ok) { const info = await res.json(); throw new Error(info.detail || 'Analysis failed'); }
+    const result = await res.json();
+    saveAnalysis(result); showResults(result);
+    showToast('Family analysis complete!', 'success');
+  } catch (err) {
+    console.error(err);
+    showToast('Error: ' + err.message, 'error');
+  } finally { setAnalyzingFamily(false); }
+}
+
+async function simulateAnalysis() {
+  setAnalyzingFree(true);
+  await new Promise(r => setTimeout(r, 2000));
+  saveAnalysis(DEMO_BILL); showResults(DEMO_BILL);
+  showToast('Demo analysis complete!', 'success');
+  setAnalyzingFree(false);
+}
+
+async function loadDemo() {
+  document.getElementById('billText').value = SAMPLE_TEXT;
+  await simulateAnalysis();
+}
+
+function setAnalyzingFree(val) {
+  isAnalyzing = val;
+  const btn = document.getElementById('analyzeFreeBtn');
+  const progress = document.getElementById('progressArea');
+  btn.disabled = val;
+  const spinner = document.getElementById('freeSpinner');
+  const text = document.getElementById('freeBtnText');
+  if (val) {
+    progress.classList.remove('hidden'); animateProgress();
+    spinner.classList.remove('hidden'); text.textContent = ' Analyzing...';
+  } else {
+    progress.classList.add('hidden');
+    document.getElementById('progressFill').style.width = '0%';
+    document.getElementById('progressPercent').textContent = '0%';
+    spinner.classList.add('hidden'); text.textContent = 'Analyze Free';
+  }
+}
+
+function setAnalyzingPro(val) {
+  isAnalyzing = val;
+  document.getElementById('analyzeProBtn').disabled = val;
+  const spinner = document.getElementById('proSpinner');
+  const text = document.getElementById('proBtnText');
+  if (val) { spinner.classList.remove('hidden'); text.textContent = ' Analyzing...'; }
+  else { spinner.classList.add('hidden'); text.textContent = 'Analyze Pro'; }
+}
+
+function setAnalyzingFamily(val) {
+  isAnalyzing = val;
+  document.getElementById('analyzeFamilyBtn').disabled = val;
+  const spinner = document.getElementById('familySpinner');
+  const text = document.getElementById('familyBtnText');
+  if (val) { spinner.classList.remove('hidden'); text.textContent = ' Analyzing...'; }
+  else { spinner.classList.add('hidden'); text.textContent = 'Analyze Family'; }
+}
+
+function animateProgress() {
+  let p = 0;
+  const fill = document.getElementById('progressFill');
+  const label = document.getElementById('progressPercent');
+  const int = setInterval(() => {
+    if (!isAnalyzing) { clearInterval(int); return; }
+    p += Math.random() * 15;
+    if (p >= 95) p = 95;
+    fill.style.width = p + '%';
+    label.textContent = Math.round(p) + '%';
+  }, 400);
+}
+
+// --- SAVE / LOAD ---
+function saveAnalysis(data) {
+  const bills = JSON.parse(localStorage.getItem('billbuddy_bills') || '[]');
+  bills.unshift({
+    id: Date.now().toString(36) + Math.random().toString(36).slice(2,6),
+    fileName: 'Bill - ' + data.summary.provider,
+    uploadDate: new Date().toISOString(),
+    billType: data.summary.billType,
+    provider: data.summary.provider,
+    totalAmount: data.summary.totalAmount,
+    dueDate: data.summary.dueDate,
+    status: 'COMPLETED',
+    analysis: data
+  });
+  localStorage.setItem('billbuddy_bills', JSON.stringify(bills));
+}
+
+function getBills() {
+  return JSON.parse(localStorage.getItem('billbuddy_bills') || '[]');
+}
+
+// --- RESULTS ---
+function showResults(data) {
+  showPage('results');
+  const el = document.getElementById('resultsContent');
+  const summary = data.summary;
+  const totalCharges = data.charges.reduce((s,c) => s + c.amount, 0);
+  const totalSavings = data.savings.reduce((s,c) => s + (c.potentialSavings||0), 0);
+  const severityColor = { low: 'badge-secondary', medium: 'badge-warning', high: 'badge-destructive' };
+  const issueLabels = { unusual_fee: 'Unusual Fee', price_increase: 'Price Increase', duplicate_charge: 'Duplicate Charge', suspicious_item: 'Suspicious' };
+  const issueColors = { unusual_fee: 'badge-warning', price_increase: 'badge-destructive', duplicate_charge: 'badge-destructive', suspicious_item: 'badge-warning' };
+  const diffColors = { easy: 'badge-success', medium: 'badge-warning', hard: 'badge-destructive' };
+  const diffLabels = { easy: 'Easy', medium: 'Medium', hard: 'Hard' };
+  el.innerHTML = `
+    <div class="mb-6">
+      <h1 class="text-3xl font-bold tracking-tight">Bill Analysis</h1>
+      <p class="text-muted mt-2">Here's what we found in your bill.</p>
+    </div>
+    <div class="card result-section">
+      <div style="background:var(--primary);padding:16px 24px;display:flex;justify-content:space-between;align-items:center">
+        <span class="badge badge-secondary">${summary.billType}</span>
+        <span style="color:rgba(255,255,255,.7);font-size:14px">${summary.billingPeriod||''}</span>
+      </div>
+      <div style="padding:24px">
+        <div style="display:grid;grid-template-columns:1fr 1fr;gap:20px">
+          <div><span class="text-sm text-muted">Provider</span><p class="font-semibold mt-1">${summary.provider}</p></div>
+          <div><span class="text-sm text-muted">Account</span><p class="font-semibold mt-1" style="font-family:monospace">${summary.accountNumber||'N/A'}</p></div>
+          <div style="grid-column:1/-1"><span class="text-sm text-muted">Total Due</span><p class="text-3xl font-bold mt-1" style="letter-spacing:-.02em">$${summary.totalAmount.toFixed(2)}</p></div>
+          <div><span class="text-sm text-muted">Due Date</span><p class="font-semibold mt-1">${new Date(summary.dueDate).toLocaleDateString('en-US',{month:'long',day:'numeric',year:'numeric'})}</p></div>
+        </div>
+      </div>
+    </div>
+    <div class="card result-section">
+      <div style="padding:24px 24px 0;display:flex;justify-content:space-between;align-items:center">
+        <h2>Charge Breakdown</h2>
+        <span class="text-sm text-muted">${data.charges.length} charges</span>
+      </div>
+      <div style="padding:0 24px">
+        ${data.charges.map(c => `
+          <div class="charge-item">
+            <div class="top">
+              <div class="info">
+                <div class="name">${c.name} ${c.isRecurring ? '<span class="badge badge-secondary" style="font-size:11px">Recurring</span>' : ''} ${c.category ? '<span class="badge badge-secondary" style="font-size:11px">'+c.category+'</span>' : ''}</div>
+                <div class="desc">${c.explanation}</div>
+              </div>
+              <div class="amount">${c.amount >= 0 ? '$'+c.amount.toFixed(2) : '-$'+Math.abs(c.amount).toFixed(2)}</div>
+            </div>
+          </div>
+        `).join('')}
+        <div style="display:flex;justify-content:space-between;padding:16px 0;border-top:2px solid var(--border);margin-top:0">
+          <span class="font-semibold text-lg">Total</span>
+          <span class="font-bold text-lg">$${totalCharges.toFixed(2)}</span>
+        </div>
+      </div>
+    </div>
+    ${data.issues.length ? `
+    <div class="card result-section">
+      <div style="padding:24px 24px 0;display:flex;justify-content:space-between;align-items:center">
+        <div style="display:flex;align-items:center;gap:8px">
+          <div style="width:32px;height:32px;border-radius:8px;background:rgba(239,68,68,.08);display:flex;align-items:center;justify-content:center;color:var(--destructive)">
+            <svg width="16" height="16" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M12 9v3.75m-9.303 3.376c-.866 1.5.217 3.374 1.948 3.374h14.71c1.73 0 2.813-1.874 1.948-3.374L13.949 3.378c-.866-1.5-3.032-1.5-3.898 0L2.697 16.126zM12 15.75h.007v.008H12v-.008z"/></svg>
+          </div>
+          <h2>Potential Issues</h2>
+        </div>
+        <span class="badge badge-destructive">${data.issues.length} found</span>
+      </div>
+      <div style="padding:12px 24px 24px;display:flex;flex-direction:column;gap:12px">
+        ${data.issues.map(i => `
+          <div class="issue-item">
+            <div class="top">
+              <div class="info">
+                <div style="display:flex;gap:6px;flex-wrap:wrap;margin-bottom:8px">
+                  <span class="badge ${issueColors[i.type]}">${issueLabels[i.type]}</span>
+                  <span class="badge ${severityColor[i.severity]}">${i.severity}</span>
+                </div>
+                <p class="font-medium">${i.title}</p>
+                <p class="text-sm text-muted mt-1">${i.description}</p>
+              </div>
+              ${i.amount ? '<div class="amount" style="color:var(--destructive)">$' + i.amount.toFixed(2) + '</div>' : ''}
+            </div>
+          </div>
+        `).join('')}
+      </div>
+    </div>` : ''}
+    ${data.savings.length ? `
+    <div class="card result-section">
+      <div style="padding:24px 24px 0;display:flex;justify-content:space-between;align-items:center">
+        <div style="display:flex;align-items:center;gap:8px">
+          <div style="width:32px;height:32px;border-radius:8px;background:rgba(16,185,129,.08);display:flex;align-items:center;justify-content:center;color:var(--success)">
+            <svg width="16" height="16" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M12 6v12m-3-2.818l.879.659c1.171.879 3.07.879 4.242 0 1.172-.879 1.172-2.303 0-3.182C13.536 12.219 12.768 12 12 12c-.725 0-1.45-.22-2.003-.659-1.106-.879-1.106-2.303 0-3.182s2.9-.879 4.006 0l.415.33M21 12a9 9 0 11-18 0 9 9 0 0118 0z"/></svg>
+          </div>
+          <h2>Money Saving Suggestions</h2>
+        </div>
+        <div class="text-right">
+          <p class="text-xs text-muted">Potential annual savings</p>
+          <p class="text-lg font-bold" style="color:var(--success)">$${totalSavings.toFixed(0)}</p>
+        </div>
+      </div>
+      <div style="padding:12px 24px 24px;display:flex;flex-direction:column;gap:12px">
+        ${data.savings.map(s => `
+          <div class="saving-item">
+            <div class="top">
+              <div class="info">
+                <div style="display:flex;gap:6px;flex-wrap:wrap;margin-bottom:4px">
+                  <span class="text-xs font-medium text-muted" style="text-transform:uppercase;letter-spacing:.05em">${s.category}</span>
+                  <span class="badge ${diffColors[s.difficulty]}">${diffLabels[s.difficulty]}</span>
+                </div>
+                <p class="font-medium">${s.title}</p>
+                <p class="text-sm text-muted mt-1">${s.description}</p>
+              </div>
+              ${s.potentialSavings ? '<div class="text-right" style="flex-shrink:0"><p class="text-xs text-muted">Save</p><p class="text-lg font-bold" style="color:var(--success)">$'+s.potentialSavings.toFixed(0)+'</p><p class="text-xs text-muted">/year</p></div>' : ''}
+            </div>
+          </div>
+        `).join('')}
+      </div>
+    </div>` : ''}
+    <div class="ai-summary result-section">
+      <div style="display:flex;align-items:center;gap:0">
+        <div class="icon"><svg fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.5"><path stroke-linecap="round" stroke-linejoin="round" d="M9.813 15.904L9 18.75l-.813-2.846a4.5 4.5 0 00-3.09-3.09L2.25 12l2.846-.813a4.5 4.5 0 003.09-3.09L9 5.25l.813 2.846a4.5 4.5 0 003.09 3.09L15.75 12l-2.846.813a4.5 4.5 0 00-3.09 3.09zM18.259 8.715L18 9.75l-.259-1.035a3.375 3.375 0 00-2.455-2.456L14.25 6l1.036-.259a3.375 3.375 0 002.455-2.456L18 2.25l.259 1.035a3.375 3.375 0 002.455 2.456L21.75 6l-1.036.259a3.375 3.375 0 00-2.455 2.456zM16.894 20.567L16.5 21.75l-.394-1.183a2.25 2.25 0 00-1.423-1.423L13.5 18.75l1.183-.394a2.25 2.25 0 001.423-1.423l.394-1.183.394 1.183a2.25 2.25 0 001.423 1.423l1.183.394-1.183.394a2.25 2.25 0 00-1.423 1.423z"/></svg></div>
+        <h2>AI Summary</h2>
+      </div>
+      <p>${data.aiExplanation}</p>
+    </div>
+    <div style="display:flex;gap:12px;justify-content:center;margin-top:32px">
+      <button class="btn btn-outline" onclick="showPage('analyze')">Analyze Another Bill</button>
+      <button class="btn btn-primary" onclick="showPage('dashboard')">View Dashboard</button>
+    </div>
+  `;
+}
+
+// --- DASHBOARD ---
+function renderDashboard(query = '') {
+  const el = document.getElementById('billList');
+  const bills = getBills();
+  const filtered = query ? bills.filter(b =>
+    (b.provider||'').toLowerCase().includes(query.toLowerCase()) ||
+    (b.billType||'').toLowerCase().includes(query.toLowerCase()) ||
+    (b.fileName||'').toLowerCase().includes(query.toLowerCase())
+  ) : bills;
+  if (!filtered.length) {
+    el.innerHTML = `
+      <div class="empty-state">
+        <div class="icon"><svg fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.5"><path stroke-linecap="round" stroke-linejoin="round" d="M19.5 14.25v-2.625a3.375 3.375 0 00-3.375-3.375h-1.5A1.125 1.125 0 0113.5 7.125v-1.5a3.375 3.375 0 00-3.375-3.375H8.25m5.231 13.481L15 17.25m-4.5-15H5.625c-.621 0-1.125.504-1.125 1.125v16.5c0 .621.504 1.125 1.125 1.125h12.75c.621 0 1.125-.504 1.125-1.125V11.25a9 9 0 00-9-9zm3.75 11.625a2.625 2.625 0 11-5.25 0 2.625 2.625 0 015.25 0z"/></svg></div>
+        <h3>${query ? 'No results found' : 'No bills yet'}</h3>
+        <p>${query ? 'Try a different search term.' : 'Upload your first bill to get started.'}</p>
+        ${!query ? '<button class="btn btn-primary" onclick="showPage(\'analyze\')">Upload a Bill</button>' : ''}
+      </div>`;
+    return;
+  }
+  el.innerHTML = '<div style="display:flex;flex-direction:column;gap:12px">' + filtered.map(b => `
+    <div class="bill-row" onclick="showResultsFromDash('${b.id}')">
+      <div class="info">
+        <div class="icon"><svg fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.5"><path stroke-linecap="round" stroke-linejoin="round" d="M19.5 14.25v-2.625a3.375 3.375 0 00-3.375-3.375h-1.5A1.125 1.125 0 0113.5 7.125v-1.5a3.375 3.375 0 00-3.375-3.375H8.25m2.25 0H5.625c-.621 0-1.125.504-1.125 1.125v17.25c0 .621.504 1.125 1.125 1.125h12.75c.621 0 1.125-.504 1.125-1.125V11.25a9 9 0 00-9-9z"/></svg></div>
+        <div class="details" style="flex:1;min-width:0">
+          <p class="truncate">${b.fileName}</p>
+          <div class="meta">
+            <span>${new Date(b.uploadDate).toLocaleDateString('en-US',{month:'short',day:'numeric',year:'numeric'})}</span>
+            ${b.billType ? '<span>'+b.billType+'</span>' : ''}
+            ${b.provider ? '<span>'+b.provider+'</span>' : ''}
+            ${b.totalAmount ? '<span style="font-weight:600;color:var(--fg)">$'+b.totalAmount.toFixed(2)+'</span>' : ''}
+          </div>
+        </div>
+      </div>
+      <div class="actions">
+        <button class="delete-btn" onclick="event.stopPropagation();deleteBill('${b.id}')">
+          <svg width="16" height="16" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.5"><path stroke-linecap="round" stroke-linejoin="round" d="M14.74 9l-.346 9m-4.788 0L9.26 9m9.968-3.21c.342.052.682.107 1.022.166m-1.022-.165L18.16 19.673a2.25 2.25 0 01-2.244 2.077H8.084a2.25 2.25 0 01-2.244-2.077L4.772 5.79m14.456 0a48.108 48.108 0 00-3.478-.397m-12 .562c.34-.059.68-.114 1.022-.165m0 0a48.11 48.11 0 013.478-.397m7.5 0v-.916c0-1.18-.91-2.164-2.09-2.201a51.964 51.964 0 00-3.32 0c-1.18.037-2.09 1.022-2.09 2.201v.916m7.5 0a48.667 48.667 0 00-7.5 0"/></svg>
+        </button>
+        <svg width="16" height="16" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2" style="color:var(--muted-fg)"><path stroke-linecap="round" stroke-linejoin="round" d="M9 5l7 7-7 7"/></svg>
+      </div>
+    </div>
+  `).join('') + '</div>';
+}
+
+function showResultsFromDash(id) {
+  const bills = getBills();
+  const bill = bills.find(b => b.id === id);
+  if (bill && bill.analysis) showResults(bill.analysis);
+}
+
+function deleteBill(id) {
+  if (!confirm('Delete this analysis?')) return;
+  let bills = getBills();
+  bills = bills.filter(b => b.id !== id);
+  localStorage.setItem('billbuddy_bills', JSON.stringify(bills));
+  renderDashboard();
+  showToast('Bill deleted', 'info');
+}
+
+function switchDashTab(el, tab) {
+  document.querySelectorAll('.dash-tab').forEach(t => t.classList.remove('active'));
+  el.classList.add('active');
+  document.getElementById('dash-history').classList.toggle('hidden', tab !== 'history');
+  document.getElementById('dash-subscription').classList.toggle('hidden', tab !== 'subscription');
+  document.getElementById('dash-settings').classList.toggle('hidden', tab !== 'settings');
+  if (tab === 'subscription') renderSubscription();
+}
+
+function renderSubscription() {
+  if (currentUser) {
+    const tier = currentUser.tier || 'free';
+    if (tier === 'free') {
+      document.getElementById('subFreeInfo').classList.remove('hidden');
+      document.getElementById('subPaidInfo').classList.add('hidden');
+    } else {
+      document.getElementById('subFreeInfo').classList.add('hidden');
+      document.getElementById('subPaidInfo').classList.remove('hidden');
+      document.getElementById('subTierName').textContent = tier.charAt(0).toUpperCase() + tier.slice(1);
+      document.getElementById('subTierDesc').textContent = tier === 'pro' ? 'Unlimited analyses' : 'Unlimited for the whole family';
+    }
+  } else {
+    document.getElementById('subFreeInfo').classList.remove('hidden');
+    document.getElementById('subPaidInfo').classList.add('hidden');
+    document.getElementById('subFreeInfo').querySelector('.sub-card p:last-child').textContent = 'Sign in to manage your subscription.';
+  }
+}
+
+function showToast(msg, type = 'success') {
+  const t = document.getElementById('toast');
+  t.textContent = msg;
+  t.className = 'toast ' + type + ' show';
+  clearTimeout(t._hide);
+  t._hide = setTimeout(() => t.classList.remove('show'), 3000);
+}
+</script>
+</body>
+</html>
